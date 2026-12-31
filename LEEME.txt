@@ -1,4 +1,4 @@
-PENALTIS EN FAMILIA 2.2
+PENALTIS EN FAMILIA 2.5
 Descomprime el ZIP y sube los 14 archivos juntos a la carpeta publicada de GitHub Pages. Abre la web con HTTPS y pulsa Instalar / ZIP. En iPhone, abre Safari y elige Compartir y Añadir a pantalla de inicio. Tras completar la primera carga y el almacenamiento en caché, puedes practicar sin conexión. Las salas necesitan Internet. Descargar ZIP guarda el juego y sus iconos sin datos personales.
 
 Toca el retrato para cambiar el personaje y la camiseta. Escribe tu nombre. Una persona crea la sala y comparte el enlace o los cinco dígitos. Los demás pulsan Unirme. El anfitrión elige modalidad y comienza cuando estéis todos.
@@ -22,7 +22,7 @@ La portería se ilumina cuando puedes saltar. Toca una de las seis zonas. Al apu
 En la versión 1.6 se ajustan el tamaño del balón y la altura visual de la portería. La zona de colisión se mantiene igual. La figura se gira durante la carrera y vuelve a mostrar su expresión tras el tiro.
 
 
-En práctica, pulsa Cámara lenta al terminar el tiro para volver a ver el golpeo, la trayectoria y la reacción del portero a media velocidad. Pulsa Saltar para seguir. La repetición no afecta al resultado. En las salas se mantiene la reproducción normal.
+En práctica, pulsa Cámara lenta al terminar el tiro para volver a ver el golpeo, la trayectoria y la reacción del portero a media velocidad. Pulsa Saltar para seguir. La repetición no afecta al resultado. En las salas también pueden verla los dos jugadores y la grada. Cada persona dispone de una repetición opcional por lanzamiento. El siguiente turno empieza cuando todos han terminado o saltado la repetición.
 
 La versión 1.8 incorpora movimientos de espera del portero, celebraciones según personaje, reacciones al fallo y público animado. El balanceo previo al disparo es visual y no cambia el alcance del portero.
 
@@ -30,6 +30,11 @@ Pulsa Voz para activar o desactivar el comentarista en español. Se inicia apaga
 
 Elige estadio y tiempo antes de practicar o en la sala si eres anfitrión. La selección se mantiene durante la competición. En práctica puedes cambiarla desde Ajustes antes de tirar. Las flechas muestran hacia dónde sopla el viento. Compensa apuntando hacia el lado contrario. Los disparos lentos se desvían más. La lluvia y la nieve amortiguan los rebotes después del contacto. Los escenarios usan perspectiva dibujada en 2D.
 
-Pulsa Palmarés en el menú o al final de la tanda. Toca una fila para consultar logros y estadísticas. Se guardan los partidos terminados en el navegador de cada dispositivo, separados por nombre y avatar. Usa siempre el mismo nombre y personaje. La clasificación ordena por victorias, goles y paradas. En equipos la victoria es colectiva, los tiros y las paradas son individuales. Las prácticas se contabilizan aparte.
+Pulsa Palmarés en el menú o al final de la tanda. Toca una fila para consultar logros y estadísticas. Se guardan los partidos terminados en el navegador de cada dispositivo, separados por nombre y avatar. Usa siempre el mismo nombre y personaje. La clasificación ordena por Elo en familia y por victorias en práctica. En equipos la victoria es colectiva, los tiros y las paradas son individuales. Las prácticas se contabilizan aparte.
 
 Al crear sala elige un historial nuevo, uno guardado o una copia del historial familiar local si existe. Los invitados reciben la selección al entrar y se actualiza al terminar cada partido. Se conservan las estadísticas acumuladas y los últimos 30 resultados compartidos. Las prácticas quedan en el dispositivo. Para continuar otro día, crea la sala desde un navegador que conserve la copia más reciente. Evita abrir dos salas con el mismo historial, ya que las copias no se fusionan. Borrar los datos del sitio elimina la copia de ese navegador. No hay respaldo en la nube.
+
+ELO FAMILIAR
+Cada historial empieza con 1200 puntos por jugador desde esta versión. Los resultados anteriores conservan sus estadísticas. Usa el mismo nombre y avatar. En cada tanda terminada se transfieren entre 1 y 32 puntos según el Elo previo de los rivales (16 si están igualados). En equipos se comparan las medias y se aplica la misma variación a cada integrante del mismo lado. Las prácticas y repeticiones no cambian el Elo.
+
+Desde la versión 2.5 el Elo general determina el orden del palmarés. Las habilidades usan dos puntuaciones independientes del historial compartido, que parten del Elo anterior o de 1200. Se comparan el lanzador y el portero con K de 8 por tiro y 150 puntos de ventaja inicial para el ataque. Se suman y redondean los cambios al terminar la tanda. Un tiro fuera o al poste no modifica al portero. Los goles suben el ataque y las paradas mejoran la defensa. La dispersión varía hasta un 25 % y el alcance hasta 20 cm entre 1000 y 1400. Pulsa un nombre para ver las últimas 20 tandas desde esta versión. Todos deben usar la misma versión.
