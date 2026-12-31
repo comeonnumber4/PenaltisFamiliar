@@ -1,0 +1,35 @@
+PENALTIS EN FAMILIA 2.2
+Descomprime el ZIP y sube los 14 archivos juntos a la carpeta publicada de GitHub Pages. Abre la web con HTTPS y pulsa Instalar / ZIP. En iPhone, abre Safari y elige Compartir y Añadir a pantalla de inicio. Tras completar la primera carga y el almacenamiento en caché, puedes practicar sin conexión. Las salas necesitan Internet. Descargar ZIP guarda el juego y sus iconos sin datos personales.
+
+Toca el retrato para cambiar el personaje y la camiseta. Escribe tu nombre. Una persona crea la sala y comparte el enlace o los cinco dígitos. Los demás pulsan Unirme. El anfitrión elige modalidad y comienza cuando estéis todos.
+
+DUELO • Dos participantes.
+COPA • De 2 a 16. Sorteo inicial con pases directos si hacen falta. Quienes pierden pueden seguir viendo los partidos.
+LIGA • De 2 a 16. Todos contra todos, un partido cada vez. Gana quien consiga más victorias. Desempata la diferencia de goles. Si persiste el empate se comparte el título.
+EQUIPOS • De 4 a 16, número par. Se alternan A y B por orden de entrada. Cada pareja juega una ronda de tiro y defensa. Si hay más de cinco por equipo o la tanda termina antes, algunos pueden quedarse sin turno.
+
+Desliza desde el balón hasta la portería. La velocidad da potencia y la curva del trazo da efecto. Puedes activar una finta antes de tirar. Para defender toca el destino durante la inclinación del delantero o al salir el balón. El resto de jugadores verá la repetición al terminar la intervención del portero. Los tres botones de reacción envían aplausos, fuego o sorpresa.
+Cinco tiros por lado con cierre anticipado y muerte súbita. El anfitrión inicia cada partido siguiente.
+
+Mantén la pantalla encendida y la pestaña en primer plano, incluso en la grada. El juego espera a todos antes de avanzar. Si sale un invitado se reinicia la sala y se pierde la competición. Si sale el anfitrión se cierra. No hay recuperación de partida. Para jugar en línea se necesita acceso a Internet, PeerJS y una red que permita conexión directa. Usa la sala con personas de confianza.
+
+Pulsa el altavoz de la esquina superior derecha para silenciar o activar la grada y los efectos del partido.
+
+En el selector puedes ver a tu personaje de lanzador y de portero. Pulsa Listo para confirmar. Mantén cara.png junto a index.html para que se vean las cabezas de los jugadores.
+
+La portería se ilumina cuando puedes saltar. Toca una de las seis zonas. Al apuntar, el círculo indica si tu dedo está dentro de la portería. El efecto puede desviar el balón.
+
+En la versión 1.6 se ajustan el tamaño del balón y la altura visual de la portería. La zona de colisión se mantiene igual. La figura se gira durante la carrera y vuelve a mostrar su expresión tras el tiro.
+
+
+En práctica, pulsa Cámara lenta al terminar el tiro para volver a ver el golpeo, la trayectoria y la reacción del portero a media velocidad. Pulsa Saltar para seguir. La repetición no afecta al resultado. En las salas se mantiene la reproducción normal.
+
+La versión 1.8 incorpora movimientos de espera del portero, celebraciones según personaje, reacciones al fallo y público animado. El balanceo previo al disparo es visual y no cambia el alcance del portero.
+
+Pulsa Voz para activar o desactivar el comentarista en español. Se inicia apagado. Utiliza la síntesis de voz del navegador y depende de las voces disponibles. El altavoz silencia también la narración.
+
+Elige estadio y tiempo antes de practicar o en la sala si eres anfitrión. La selección se mantiene durante la competición. En práctica puedes cambiarla desde Ajustes antes de tirar. Las flechas muestran hacia dónde sopla el viento. Compensa apuntando hacia el lado contrario. Los disparos lentos se desvían más. La lluvia y la nieve amortiguan los rebotes después del contacto. Los escenarios usan perspectiva dibujada en 2D.
+
+Pulsa Palmarés en el menú o al final de la tanda. Toca una fila para consultar logros y estadísticas. Se guardan los partidos terminados en el navegador de cada dispositivo, separados por nombre y avatar. Usa siempre el mismo nombre y personaje. La clasificación ordena por victorias, goles y paradas. En equipos la victoria es colectiva, los tiros y las paradas son individuales. Las prácticas se contabilizan aparte.
+
+Al crear sala elige un historial nuevo, uno guardado o una copia del historial familiar local si existe. Los invitados reciben la selección al entrar y se actualiza al terminar cada partido. Se conservan las estadísticas acumuladas y los últimos 30 resultados compartidos. Las prácticas quedan en el dispositivo. Para continuar otro día, crea la sala desde un navegador que conserve la copia más reciente. Evita abrir dos salas con el mismo historial, ya que las copias no se fusionan. Borrar los datos del sitio elimina la copia de ese navegador. No hay respaldo en la nube.
