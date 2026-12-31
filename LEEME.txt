@@ -1,5 +1,5 @@
-PENALTIS EN FAMILIA 2.5
-Descomprime el ZIP y sube los 14 archivos juntos a la carpeta publicada de GitHub Pages. Abre la web con HTTPS y pulsa Instalar / ZIP. En iPhone, abre Safari y elige Compartir y Añadir a pantalla de inicio. Tras completar la primera carga y el almacenamiento en caché, puedes practicar sin conexión. Las salas necesitan Internet. Descargar ZIP guarda el juego y sus iconos sin datos personales.
+PENALTIS EN FAMILIA 3.7
+Descomprime el ZIP y sube los 15 archivos juntos a la carpeta publicada de GitHub Pages. Abre la web con HTTPS y pulsa Instalar. En iPhone, abre Safari y elige Compartir y Añadir a pantalla de inicio. Tras completar la primera carga y el almacenamiento en caché, puedes practicar y jugar la Copa individual sin conexión. Las salas necesitan Internet. El botón Instalar solo sirve para añadir el icono desde el navegador.
 
 Toca el retrato para cambiar el personaje y la camiseta. Escribe tu nombre. Una persona crea la sala y comparte el enlace o los cinco dígitos. Los demás pulsan Unirme. El anfitrión elige modalidad y comienza cuando estéis todos.
 
@@ -11,7 +11,7 @@ EQUIPOS • De 4 a 16, número par. Se alternan A y B por orden de entrada. Cada
 Desliza desde el balón hasta la portería. La velocidad da potencia y la curva del trazo da efecto. Puedes activar una finta antes de tirar. Para defender toca el destino durante la inclinación del delantero o al salir el balón. El resto de jugadores verá la repetición al terminar la intervención del portero. Los tres botones de reacción envían aplausos, fuego o sorpresa.
 Cinco tiros por lado con cierre anticipado y muerte súbita. El anfitrión inicia cada partido siguiente.
 
-Mantén la pantalla encendida y la pestaña en primer plano, incluso en la grada. El juego espera a todos antes de avanzar. Si sale un invitado se reinicia la sala y se pierde la competición. Si sale el anfitrión se cierra. No hay recuperación de partida. Para jugar en línea se necesita acceso a Internet, PeerJS y una red que permita conexión directa. Usa la sala con personas de confianza.
+Mantén la pantalla encendida y la pestaña en primer plano, incluso en la grada. El juego espera a todos antes de avanzar. Si falla la conexión en un partido, la sala espera a que vuelva el jugador. Para jugar en línea se necesita acceso a Internet, PeerJS y una red que permita conexión directa. Usa la sala con personas de confianza.
 
 Pulsa el altavoz de la esquina superior derecha para silenciar o activar la grada y los efectos del partido.
 
@@ -37,4 +37,30 @@ Al crear sala elige un historial nuevo, uno guardado o una copia del historial f
 ELO FAMILIAR
 Cada historial empieza con 1200 puntos por jugador desde esta versión. Los resultados anteriores conservan sus estadísticas. Usa el mismo nombre y avatar. En cada tanda terminada se transfieren entre 1 y 32 puntos según el Elo previo de los rivales (16 si están igualados). En equipos se comparan las medias y se aplica la misma variación a cada integrante del mismo lado. Las prácticas y repeticiones no cambian el Elo.
 
-Desde la versión 2.5 el Elo general determina el orden del palmarés. Las habilidades usan dos puntuaciones independientes del historial compartido, que parten del Elo anterior o de 1200. Se comparan el lanzador y el portero con K de 8 por tiro y 150 puntos de ventaja inicial para el ataque. Se suman y redondean los cambios al terminar la tanda. Un tiro fuera o al poste no modifica al portero. Los goles suben el ataque y las paradas mejoran la defensa. La dispersión varía hasta un 25 % y el alcance hasta 20 cm entre 1000 y 1400. Pulsa un nombre para ver las últimas 20 tandas desde esta versión. Todos deben usar la misma versión.
+Desde la versión 2.5 el Elo general determina el orden del palmarés. Las habilidades usan dos puntuaciones independientes del historial compartido, que parten del Elo anterior o de 1200. Se comparan el lanzador y el portero con K de 8 por tiro y 150 puntos de ventaja inicial para el ataque. Se suman y redondean los cambios al terminar la tanda. Un tiro fuera o al poste no modifica al portero. Los goles suben el ataque y las paradas mejoran la defensa. La dispersión varía hasta un 25 % y el alcance hasta 20 cm entre 1000 y 1400. Pulsa un nombre para ver las últimas 20 tandas desde esta versión. Todos deben usar la versión 3.3.
+En Palmarés, elige el historial familiar y pulsa Comparar jugadores. Se muestran los totales de ambos en ese historial, incluidos los encuentros contra otros rivales.
+Si pierdes la conexión durante la tanda, conserva la pestaña abierta. El invitado intentará reconectar automáticamente. Si recargas, pulsa Recuperar sala en esa misma pestaña. Si se recarga el anfitrión, debe recuperar primero la sala y esperar a los invitados. El navegador debe permitir sessionStorage. El acceso caduca tras 24 horas desde el último guardado. Salir elimina la reserva de este dispositivo. Cerrar la pestaña puede eliminarla. No se puede transferir el anfitrión.
+Se restaura el último turno confirmado. Si el anfitrión ya recibió la respuesta del portero, se reproduce ese tiro. Si no, el lanzador vuelve a ejecutarlo. Si falta alguien definitivamente, el anfitrión puede cancelar la competición conservando los partidos ya terminados.
+
+COPA INDIVIDUAL
+Selecciona tu avatar, escribe tu nombre y elige estadio y tiempo. Pulsa Copa. Elige 4, 8 o 16 participantes y dificultad Fácil, Normal o Experto. Pulsa Sortear cruces. Disputas tu tanda y se simulan las demás. Si quedas eliminado, se calcula el campeón. Si ganas, pasa a la siguiente ronda hasta la final. Tus copas ganadas se guardan por nombre y personaje en el navegador cuando el almacenamiento está disponible. Este modo no cambia el Elo familiar. Si cierras el juego, la copa en curso se pierde.
+El estadio Noche de final usa arena.jpg. Sube ese archivo con todos los demás. Después de actualizar GitHub Pages, cierra las pestañas de la versión anterior y abre el juego de nuevo. Comprueba que figure 3.3.
+
+La red reacciona al impacto de cada gol. Pulsa Cámara lenta tras el tiro para verlo de nuevo. La entrega del trofeo se muestra al final de la copa individual y de las competiciones familiares.
+
+LIGA INDIVIDUAL
+Pulsa Liga para jugar contra la máquina. Elige 4, 8 o 16 participantes. Juega una tanda contra cada rival. El resto de los cruces se simulan. Las victorias valen 3 puntos. Se desempata por diferencia de goles y después por goles a favor. Si sigue el empate, se comparte la posición.
+La liga se guarda al resolver cada penalti, en una sola ranura del navegador. Vuelve a Liga para continuar. Crear una liga nueva sustituye la anterior previa confirmación. Si eliminas los datos del sitio se pierde el progreso. No cambia el Elo familiar.
+
+Pulsa el avatar y arrastra sobre los personajes o usa el control de giro para ver los modelos en 3D. Las caras se cargan desde el mismo origen. Usa GitHub Pages o un servidor local.
+
+Versión 3.3. Los relieves faciales y el volumen del pelo dependen del avatar. Se han ajustado el apoyo de la bota, el giro al chutar y la estirada. Los cambios visuales no modifican el Elo ni la resolución del penalti.
+
+Versión 3.3. Portería un 10 % más estrecha con la misma altura. El lanzador arranca mirando a portería. Desliza desde el balón hasta el objetivo. Para dar efecto, dibuja un arco a derecha o izquierda y termina donde quieras apuntar. El indicador muestra la apertura del arco. Los puntos anticipan la trayectoria con viento antes de la dispersión del disparo. Un trazo recto evita el efecto. Todos los jugadores deben actualizar la web antes de compartir sala.
+Versión 3.4. Giro de cadera, orientación de la bota y seguimiento del balón. La rosca cambia la trayectoria y el ángulo del rechace. El punto de suelta marca el objetivo antes de aplicar viento y precisión.
+
+Versión 3.5. Balón un 10 % más pequeño. Cuatro estilos de carrera según el avatar, con el mismo tiempo de golpeo.
+
+Versión 3.6. Celebraciones por avatar, expresiones tras el tiro, luces de la grada según el resultado y sombras dinámicas.
+
+Versión 3.7. Guantes articulados, recuperación del portero, ondas en la red y encuadre más cercano en cámara lenta.
