@@ -1,4 +1,4 @@
-PENALTIS EN FAMILIA 3.8
+PENALTIS EN FAMILIA 3.9
 Descomprime el ZIP y sube los 15 archivos juntos a la carpeta publicada de GitHub Pages. Abre la web con HTTPS y pulsa Instalar. En iPhone, abre Safari y elige Compartir y Añadir a pantalla de inicio. Tras completar la primera carga y el almacenamiento en caché, puedes practicar y jugar la Copa individual sin conexión. Las salas necesitan Internet. El botón Instalar solo sirve para añadir el icono desde el navegador.
 
 Toca el retrato para cambiar el personaje y la camiseta. Escribe tu nombre. Una persona crea la sala y comparte el enlace o el código completo de 32 caracteres. Los demás pulsan Unirme. El anfitrión elige modalidad y comienza cuando estéis todos.
@@ -65,6 +65,8 @@ Versión 3.6. Celebraciones por avatar, expresiones tras el tiro, luces de la gr
 
 Versión 3.7. Guantes articulados, recuperación del portero, ondas en la red y encuadre más cercano en cámara lenta.
 
-SALAS 3.8
-Sube los 15 archivos descomprimidos juntos a GitHub Pages. Cierra las pestañas anteriores y abre de nuevo hasta ver 3.8 en todos los dispositivos. Crea una sala nueva y comparte su enlace completo, incluido #sala=. Cada invitado abre el enlace, escribe su nombre y pulsa Unirme. También se puede pegar el enlace o el código en la casilla del menú. Ya no sirven los enlaces de PeerJS.
+SALAS 3.9
+Sube los 15 archivos descomprimidos juntos a GitHub Pages. Cierra las pestañas anteriores y abre de nuevo hasta ver 3.9 en todos los dispositivos. Crea una sala nueva y comparte su enlace completo, incluido #sala=. Cada invitado abre el enlace, escribe su nombre y pulsa Unirme. También se puede pegar el enlace o el código en Unirme con clave o enlace. Ya no sirven los enlaces de PeerJS.
 La invitación contiene la clave compartida. Quien tenga el enlace puede entrar, leer y enviar mensajes de la sala. Evita publicar el enlace o incluir datos privados. No hay cuentas ni comprobación de identidad. Las partidas y clasificaciones se cifran con AES-GCM antes de salir del navegador. Los servidores públicos de prueba EMQX y Mosquitto ven metadatos de conexión y tráfico. No garantizan disponibilidad. Se usa WSS por los puertos 8084 y 8081 respectivamente. Si se bloquean ambos, prueba otra red. Activa fecha y hora automáticas. Si se interrumpe una partida, deja la pestaña abierta o usa la recuperación de la misma pestaña. Salir elimina la reserva local.
+
+Pulsa Copiar clave en la sala. El invitado puede pegarla o usar el teclado de 0 a 9 y A a F. Escribe los ocho grupos seguidos, sin guiones. Los cinco caracteres del marcador solo identifican la sala.
