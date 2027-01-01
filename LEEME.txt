@@ -1,7 +1,7 @@
-PENALTIS EN FAMILIA 3.7
+PENALTIS EN FAMILIA 3.8
 Descomprime el ZIP y sube los 15 archivos juntos a la carpeta publicada de GitHub Pages. Abre la web con HTTPS y pulsa Instalar. En iPhone, abre Safari y elige Compartir y Añadir a pantalla de inicio. Tras completar la primera carga y el almacenamiento en caché, puedes practicar y jugar la Copa individual sin conexión. Las salas necesitan Internet. El botón Instalar solo sirve para añadir el icono desde el navegador.
 
-Toca el retrato para cambiar el personaje y la camiseta. Escribe tu nombre. Una persona crea la sala y comparte el enlace o los cinco dígitos. Los demás pulsan Unirme. El anfitrión elige modalidad y comienza cuando estéis todos.
+Toca el retrato para cambiar el personaje y la camiseta. Escribe tu nombre. Una persona crea la sala y comparte el enlace o el código completo de 32 caracteres. Los demás pulsan Unirme. El anfitrión elige modalidad y comienza cuando estéis todos.
 
 DUELO • Dos participantes.
 COPA • De 2 a 16. Sorteo inicial con pases directos si hacen falta. Quienes pierden pueden seguir viendo los partidos.
@@ -11,7 +11,7 @@ EQUIPOS • De 4 a 16, número par. Se alternan A y B por orden de entrada. Cada
 Desliza desde el balón hasta la portería. La velocidad da potencia y la curva del trazo da efecto. Puedes activar una finta antes de tirar. Para defender toca el destino durante la inclinación del delantero o al salir el balón. El resto de jugadores verá la repetición al terminar la intervención del portero. Los tres botones de reacción envían aplausos, fuego o sorpresa.
 Cinco tiros por lado con cierre anticipado y muerte súbita. El anfitrión inicia cada partido siguiente.
 
-Mantén la pantalla encendida y la pestaña en primer plano, incluso en la grada. El juego espera a todos antes de avanzar. Si falla la conexión en un partido, la sala espera a que vuelva el jugador. Para jugar en línea se necesita acceso a Internet, PeerJS y una red que permita conexión directa. Usa la sala con personas de confianza.
+Mantén la pantalla encendida y la pestaña en primer plano, incluso en la grada. El juego espera a todos antes de avanzar. Si falla la conexión en un partido, la sala espera a que vuelva el jugador. Para jugar en línea se necesita acceso a Internet, al menos un servidor MQTT común por WebSocket seguro y HTTPS. Usa la sala con personas de confianza.
 
 Pulsa el altavoz de la esquina superior derecha para silenciar o activar la grada y los efectos del partido.
 
@@ -64,3 +64,7 @@ Versión 3.5. Balón un 10 % más pequeño. Cuatro estilos de carrera según el 
 Versión 3.6. Celebraciones por avatar, expresiones tras el tiro, luces de la grada según el resultado y sombras dinámicas.
 
 Versión 3.7. Guantes articulados, recuperación del portero, ondas en la red y encuadre más cercano en cámara lenta.
+
+SALAS 3.8
+Sube los 15 archivos descomprimidos juntos a GitHub Pages. Cierra las pestañas anteriores y abre de nuevo hasta ver 3.8 en todos los dispositivos. Crea una sala nueva y comparte su enlace completo, incluido #sala=. Cada invitado abre el enlace, escribe su nombre y pulsa Unirme. También se puede pegar el enlace o el código en la casilla del menú. Ya no sirven los enlaces de PeerJS.
+La invitación contiene la clave compartida. Quien tenga el enlace puede entrar, leer y enviar mensajes de la sala. Evita publicar el enlace o incluir datos privados. No hay cuentas ni comprobación de identidad. Las partidas y clasificaciones se cifran con AES-GCM antes de salir del navegador. Los servidores públicos de prueba EMQX y Mosquitto ven metadatos de conexión y tráfico. No garantizan disponibilidad. Se usa WSS por los puertos 8084 y 8081 respectivamente. Si se bloquean ambos, prueba otra red. Activa fecha y hora automáticas. Si se interrumpe una partida, deja la pestaña abierta o usa la recuperación de la misma pestaña. Salir elimina la reserva local.

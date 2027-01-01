@@ -8,18 +8,18 @@ i{display:inline-block;width:41px;aspect-ratio:1;border-radius:50%;border:3px so
 <main onpointerdown="soundOn()"><canvas id=c></canvas>
 <header hidden id=h><small id=round></small><div><span id=n0></span><strong id=score></strong><span id=n1></span></div><div><span id=d0></span><span id=d1></span></div></header>
 <button id=voice class=dark style="position:absolute;z-index:5;left:5px;top:0;width:auto;font-size:12px;padding:8px" aria-pressed=false aria-label="Activar comentarista" onclick="toggleVoice()">Voz</button><button id=audio aria-label="Silenciar estadio" aria-pressed=false onclick="silence()" style="position:absolute;z-index:5;right:5px;top:0;width:38px;padding:7px;background:#102541">🔊</button><output id=conditions hidden></output><aside id=msg></aside><output id=cheer></output><footer hidden id=f><h2 id=tip></h2><button class=dark onclick="quitRoom()">Salir</button> <button id=fake onclick="feint=!feint;ui()">Finta</button> <button class=dark id=tune onclick="settings()">Ajustes</button><button id=slowBtn hidden onclick="slowMo()">Cámara lenta</button><span id=reactions hidden><button onclick="send('cheer',{icon:'👏'})">👏</button><button onclick="send('cheer',{icon:'🔥'})">🔥</button><button onclick="send('cheer',{icon:'😮'})">😮</button></span></footer>
-<section id=menu><article><small>FÚTBOL FAMILIAR • 3.7</small><h1>90<em>+12</em></h1><h2>Penaltis en familia</h2><p>Cinco tiros por persona y muerte súbita</p>
+<section id=menu><article><small>FÚTBOL FAMILIAR • 3.8</small><h1>90<em>+12</em></h1><h2>Penaltis en familia</h2><p>Cinco tiros por persona y muerte súbita</p>
 <div><button id=avatar onclick="pick()" aria-label="Cambiar personaje"></button><input id=nick placeholder="Tu nombre" maxlength=14 autocomplete=off></div>
-<button onclick="chooseFamily()">Crear sala privada</button><div><input id=code placeholder="Código" inputmode=numeric maxlength=5><button class=dark onclick="connect(1)">Unirme</button></div>
+<button onclick="chooseFamily()">Crear sala privada</button><div><input id=code placeholder="Código" autocomplete=off spellcheck=false maxlength=512 aria-label="Código o enlace de invitación"><button class=dark onclick="connect(1)">Unirme</button></div>
 <div id=practiceField style="display:block"></div><div class="single"><button class=dark onclick="train()">Practicar</button><button onclick="cupSetup()">🏆 Copa</button><button class=dark onclick="leagueSetup()">Liga</button></div><div class=tools><button id=getApp class=dark onclick="installMenu()">Instalar</button><button class="dark medals" onclick="openHall()">🏆 Palmarés</button></div><p id=statusText>2–16 jugadores · Toca tu personaje para cambiarlo</p>
 </article></section><section id=panel hidden><article id=box></article></section></main>
 <script>
 const $=id=>document.getElementById(id),ctx=$('c').getContext('2d'),rng=Math.random,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),now=()=>performance.now()
 let V,W,H,U,Y,B,side=0,solo=false,peer,link,names=[],phase='menu',goals,historyShots,i,shot,dive,start,feint=false,path=[],logs=[],ready=false,other=false,match=0,room,timeout
 const cfg={curve_gain:1.35,k_m:.006,reaction_delay_base:.14,reach_horizontal_max:2.55}
-$('code').value=new URLSearchParams(location.search).get('sala')||''
+$('code').value=new URLSearchParams((location.hash||'').slice(1)).get('sala')||''
 function modal(s){$('box').innerHTML=s;$('panel').hidden=false}
-function fail(s){phase='error';clearTimeout(timeout);modal('<h2>'+s+'</h2><p>Comprueba la conexión y vuelve a crear o abrir la sala.</p><button onclick="location.reload()">Volver</button>')}
+function fail(s){clearInterval(heartbeat);clearTimeout(redial);peer?.destroy?.();phase='error';clearTimeout(timeout);modal('<h2>'+s+'</h2><p>Comprueba la conexión y vuelve a crear o abrir la sala.</p><button onclick="location.reload()">Volver</button>')}
 function nickname(){return $('nick').value.trim()||'Jugador '+(side+1)}
 let me=0,host=false,people={},links={},serial=0,mode='Copa',pair=[],queue=[],wins=[],results=[],teams=[],roster=[],ack=new Set(),pending=null,stage='room',av=0,color=0
 const colors=['#27ccfa','#ff5366','#caff45','#c085ff','#ffae36','#f5f7ff']
@@ -499,20 +499,20 @@ function cupEnd(){
 
 function train(){if(peer)return;solo=true;people=[profile(),{name:'Máquina',av:(av+1)%20,color:(color+1)%6}];pair=[0,1];names=people.map(p=>p.name);reset()}
 let ticket='',seats={},checkpoint=null,epoch=0,paused=false,redial,heartbeat,finalPacket=null
-const recoveryKey='pf33:'+location.pathname
+const recoveryKey='pf38:'+location.pathname
 function savedRoom(){try{let r=JSON.parse(sessionStorage.getItem(recoveryKey));return r&&Date.now()-r.time<86400000?r:null}catch(e){return null}}
 function remember(){
  if(!room||solo||(!host&&!ticket))return
  try{sessionStorage.setItem(recoveryKey,JSON.stringify({time:Date.now(),room,host,ticket,recorded,state:host?{checkpoint,seats,serial,queue,wins,results,roster,club,epoch}:null}))}catch(e){}
 }
-function quitRoom(){if(season){location.reload();return}try{sessionStorage.removeItem(recoveryKey)}catch(e){}location.href=location.pathname}
+function quitRoom(){peer?.destroy?.();if(season){location.reload();return}try{sessionStorage.removeItem(recoveryKey)}catch(e){}location.href=location.pathname}
 function snap(){
  return {people,mode,venue,weather,pair,teams,match,i,goals:goals&&goals.slice(),historyShots:historyShots&&historyShots.map(a=>a.slice()),shots:shotsThisGame.slice(),stage,finalPacket}
 }
 function saveTurn(){if(host&&!solo){checkpoint=snap();remember()}}
 function freeze(note){
  paused=true;stopReplay();phase='offline';path=[];clearTimeout(timeout)
- modal('<small>SALA '+room+'</small><h2>Partida en pausa</h2><p>'+esc(note)+'</p><p>Conservamos el turno. Mantén esta pestaña abierta.</p>'+(host?'<button class=dark onclick="dropAbsent()">Terminar la competición y volver a la sala</button>':'<button onclick="dial()">Reintentar ahora</button>')+exitBtn)
+ modal('<small>SALA '+room.slice(0,5)+'</small><h2>Partida en pausa</h2><p>'+esc(note)+'</p><p>Conservamos el turno. Mantén esta pestaña abierta.</p>'+(host?'<button class=dark onclick="dropAbsent()">Terminar la competición y volver a la sala</button>':'<button onclick="dial()">Reintentar ahora</button>')+exitBtn)
 }
 function missing(){return Object.keys(people).filter(k=>+k!==0&&(!links[k]||!links[k].open))}
 function dropAbsent(){
@@ -544,15 +544,15 @@ function restoreState(m){
 function retry(l){
  if(l!==link)return
  link=null;clearTimeout(redial);clearTimeout(timeout)
- if(!ticket)return fail('No se pudo entrar en la sala')
+ if(!ticket)return fail('No se pudo entrar. La sala puede estar llena o la partida ya ha empezado.')
  freeze('Reconectando con el anfitrión…');redial=setTimeout(dial,3500)
 }
 function dial(){
  clearTimeout(redial)
- let old=link;link=null;if(old)old.close()
+ let old=link;link=null;if(old)old.close(false)
  if(!peer||peer.destroyed)return fail('Recarga la pestaña para recuperar la sala')
- if(peer.disconnected){try{peer.reconnect()}catch(e){}redial=setTimeout(dial,4000);return}
- let l=link=peer.connect('penaltis9012-v33-'+room,{reliable:true,serialization:'json'})
+ if(peer.disconnected){redial=setTimeout(dial,4000);return}
+ let l=link=peer.connect();l.resuming=!!ticket
  l.last=Date.now()
  l.on('open',()=>{if(link===l)l.send({type:'join',ticket,p:profile()})})
  l.on('data',m=>{if(link!==l)return;l.last=Date.now();if(m.type==='expired'){link=null;l.close();ticket='';try{sessionStorage.removeItem(recoveryKey)}catch(e){}fail('La reserva ha caducado. Vuelve a unirte con el código.');return}if(m.type==='ping'){l.send({type:'pong'});return}receive(m)})
@@ -567,28 +567,28 @@ function attach(l){
   if(m.ticket){
    let key=Object.keys(seats).find(k=>seats[k]===m.ticket)
    if(!key||!people[key]){l.send({type:'expired'});return}
-   id=+key;let old=links[id];links[id]=l;if(old&&old!==l)old.close()
+   id=+key;l.seat=seats[id];let old=links[id];links[id]=l;if(old&&old!==l)old.close()
    l.send({type:'id',id,ticket:seats[id]});regroup();return
   }
   if(stage!=='room'||paused||Object.keys(people).length>=16)return l.close()
   id=++serial;links[id]=l;let p=m.p
   people[id]={name:String(p.name).slice(0,14),av:Math.abs(p.av|0)%20,color:Math.abs(p.color|0)%6}
-  seats[id]=Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-')
+  l.seat=seats[id]=Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-')
   l.send({type:'id',id,ticket:seats[id]});lobby()
  })
  function leave(){
   if(id===null||links[id]!==l)return
   delete links[id]
-  if(stage==='room'&&!paused){delete people[id];delete seats[id];lobby('Un jugador ha salido. Puede volver a unirse con el código.');return}
+  if(stage==='room'&&!paused&&!peer?.disconnected){delete people[id];delete seats[id];lobby('Un jugador ha salido. Puede volver a unirse con el código.');return}
   regroup()
  }
  l.lost=leave;l.on('close',leave);l.on('error',leave)
 }
 function checkConnections(){
- if(peer.disconnected&&!peer.destroyed)try{peer.reconnect()}catch(e){}
+ if(peer.disconnected){return}
  if(host){for(let l of Object.values(links)){
   if(Date.now()-l.last>24000){l.lost();l.close()}else if(l.open)l.send({type:'ping'})
- }}else if(link&&Date.now()-link.last>26000){let l=link;retry(l);l.close()}
+ }}else if(link&&Date.now()-link.last>20000){let l=link;retry(l);l.close(false)}else if(link&&ticket&&Date.now()-link.last>5500)peer.probe()
 }
 function recover(){
  let r=savedRoom();if(!r||peer)return
@@ -600,35 +600,163 @@ function recover(){
  }
  connect(!r.host,r.room)
 }
-function connect(j,back){
-if(peer)return
-host=!j;room=back||(j?$('code').value:String(10000+Math.floor(rng()*90000)))
-if(!/^\d{5}$/.test(room))return $('statusText').textContent='Escribe los cinco números de la sala'
-modal('<h2>Conectando…</h2>'+exitBtn)
-timeout=setTimeout(()=>fail('La sala no responde'),20000)
-let lib=document.createElement('script');lib.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js';lib.onerror=()=>fail('No se pudo cargar PeerJS')
-lib.onload=()=>{
-let id='penaltis9012-v33-'+room;peer=j?new Peer():new Peer(id)
-let started=false
-peer.on('error',e=>{if(!started)return fail('No se pudo conectar. Inténtalo de nuevo en unos segundos');if(j&&link&&e.type==='peer-unavailable')retry(link)})
-peer.on('open',()=>{
- if(started)return
- started=true;heartbeat=setInterval(checkConnections,4000)
- if(j){dial();return}
- clearTimeout(timeout)
- if(back){regroup();return}
- people[0]=profile();if(club)saveAlbum();lobby()
-})
-if(host)peer.on('connection',attach)
+const brokers=['wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt']
+function randomHex(bytes=16){return Array.from(crypto.getRandomValues(new Uint8Array(bytes)),b=>b.toString(16).padStart(2,'0')).join('')}
+function readCode(value){return String(value||'').trim().split('#sala=').pop().replace(/[\s-]/g,'').toLowerCase()}
+function mqttWire(url,topic,deliver,changed){
+ // MQTT 3.1.1 clean session. No retained messages. Sequence gaps trigger a game checkpoint restore.
+ const enc=new TextEncoder(),dec=new TextDecoder()
+ function concat(...parts){let a=new Uint8Array(parts.reduce((n,p)=>n+p.length,0)),j=0;for(let p of parts){a.set(p,j);j+=p.length}return a}
+ function str(s){let b=enc.encode(s);return concat([b.length>>8,b.length&255],b)}
+ let ws,online=false,closed=false,retryTimer,watch,buffer,attempt=0,last
+ function packet(type,...parts){
+  let n=parts.reduce((a,b)=>a+b.length,0),h=[type]
+  do{let digit=n%128;n=Math.floor(n/128);h.push(digit+(n?128:0))}while(n)
+  if(ws&&ws.readyState===1)ws.send(concat(h,...parts))
+ }
+ function open(){
+  if(closed)return
+  let socket
+  try{socket=new WebSocket(url,'mqtt')}catch(e){retryTimer=setTimeout(open,5000);return}
+  ws=socket;ws.binaryType='arraybuffer';buffer=new Uint8Array();last=Date.now()
+  function down(){
+   if(socket!==ws)return
+   ws=null;clearInterval(watch);try{socket.close()}catch{}
+   if(online){online=false;changed()}
+   if(!closed)retryTimer=setTimeout(open,Math.min(12000,1200*2**Math.min(attempt++,4))+Math.random()*400)
+  }
+  watch=setInterval(()=>{if(Date.now()-last>(online?22000:9500))down();else if(online)packet(192)},7500)
+  socket.onerror=socket.onclose=down
+  socket.onopen=()=>{if(ws===socket)packet(16,str('MQTT'),[4,2,0,30],str('pf'+randomHex(10)))}
+  socket.onmessage=e=>{
+   if(ws!==socket)return
+   last=Date.now();buffer=concat(buffer,new Uint8Array(e.data))
+   while(buffer.length>=2){
+    let h=buffer[0],n=0,k=1,m=1,d
+    do{if(k>=buffer.length)return;if(k>4)return down();d=buffer[k++];n+=(d&127)*m;m*=128}while(d&128)
+    if(n>1048576)return down()
+    if(k+n>buffer.length)return
+    let body=buffer.subarray(k,k+n);buffer=buffer.slice(k+n)
+    if(h===32){if(n!==2||body[1])return down();packet(130,[0,1],str(topic),[0])}
+    else if(h===144){if(n!==3||body[2]!==0)return down();online=true;attempt=0;changed()}
+    else if(h===48&&online){
+     let pos=2+body[0]*256+body[1]
+     if(pos+28<n&&dec.decode(body.subarray(2,pos))===topic)deliver(body.slice(pos))
+    }
+   }
+  }
+ }
+ open()
+ return {get online(){return online},send(dest,body){if(online)packet(48,str(dest),body)},close(){closed=true;clearTimeout(retryTimer);clearInterval(watch);if(ws){packet(224);ws.close()}}}
 }
-document.head.append(lib)}
+async function mqttRoom(secret,isHost,ready){
+ const enc=new TextEncoder(),dec=new TextDecoder(),sub=crypto.subtle
+ const derive=label=>sub.digest('SHA-256',enc.encode('pf38/'+label+'/'+secret))
+ const key=await sub.importKey('raw',await derive('key'),'AES-GCM',false,['encrypt','decrypt'])
+ const root='pf38/'+Array.from(new Uint8Array(await derive('topic')).slice(0,16),x=>x.toString(16).padStart(2,'0')).join('')+'/'
+ const self=isHost?'host':randomHex(),boot=randomHex(),inbox=root+self
+ let started=false,dead=false,rx=Promise.resolve(),tx=Promise.resolve(),guest=null,peers=new Map(),wires=[]
+ function post(to,data){
+  const destination=root+to,plain=enc.encode(JSON.stringify({...data,from:self,ts:Date.now()}))
+  tx=tx.then(async()=>{
+   if(dead)return
+   const iv=crypto.getRandomValues(new Uint8Array(12))
+   let cipher=await sub.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(destination)},key,plain)
+   let b=new Uint8Array(12+cipher.byteLength);b.set(iv);b.set(new Uint8Array(cipher),12)
+   for(let wire of wires)wire.send(destination,b)
+  }).catch(()=>fail('No se pudo enviar la jugada cifrada'))
+ }
+ function channel(id,session){
+  const events={},pending=new Map()
+  let out=0,next=1,gap,hello
+  const l={session,open:true,last:Date.now(),on(k,f){events[k]=f},
+   send(m){if(l.open)post(id,{session:l.session,n:++out,m})},
+   got(p){
+    if(!l.open||p.session!==l.session||!Number.isSafeInteger(p.n)||p.n<next||p.n>next+128||!p.m)return
+    pending.set(p.n,p.m)
+    while(pending.has(next)&&l.open){let m=pending.get(next);pending.delete(next++);events.data(m)}
+    if(!pending.size){clearTimeout(gap);gap=null}
+    else if(!gap)gap=setTimeout(()=>l.close(),2800)
+   },
+   begin(){
+    function knock(){post('host',{hello:l.nonce})}
+    l.nonce=randomHex();knock();hello=setInterval(knock,2200)
+   },
+   accept(token){if(!l.session&&l.open){clearInterval(hello);l.session=token;events.open()}},
+   close(notify=true){
+    if(!l.open)return
+    l.open=false;clearInterval(hello);clearTimeout(gap)
+    if(notify&&l.session)post(id,{session:l.session,bye:true})
+    if(peers.get(id)===l)peers.delete(id)
+    if(events.close&&!dead)events.close()
+   }}
+  return l
+ }
+ function deliver(bytes){
+  rx=rx.then(async()=>{
+   if(dead)return
+   let data=await sub.decrypt({name:'AES-GCM',iv:bytes.slice(0,12),additionalData:enc.encode(inbox)},key,bytes.slice(12))
+   let p=JSON.parse(dec.decode(data))
+   if(dead||Math.abs(Date.now()-p.ts)>300000)return
+   if(isHost){
+    if(!/^[a-f0-9]{32}$/.test(p.from))return
+    if(p.hello){post(p.from,{welcome:p.hello,boot});return}
+    if(p.probe){post(p.from,{alive:p.probe,known:peers.get(p.from)?.session===p.probe});return}
+    let l=peers.get(p.from)
+    if(!l||l.session!==p.session){
+     if(p.n!==1||p.m?.type!=='join'||!p.session?.startsWith(boot+'.')||peers.size>=32)return
+     if(l&&p.m.ticket&&l.seat===p.m.ticket){l.open=false;peers.delete(p.from)}else if(l)return
+     l=channel(p.from,p.session);peers.set(p.from,l);attach(l)
+    }
+    if(p.bye)l.close(false);else l.got(p)
+   }else if(p.from==='host'&&guest?.open){
+    if(p.alive&&p.alive===guest.session){if(!p.known&&ticket&&link===guest){freeze('Recuperando tu puesto…');dial()}return}
+    if(p.welcome===guest.nonce&&p.boot){guest.accept(p.boot+'.'+guest.nonce);return}
+    if(p.session!==guest.session)return
+    if(p.bye)guest.close(false);else guest.got(p)
+   }
+  }).catch(()=>{}) // Ignore invalid packets from public topics.
+ }
+ function changed(){
+  if(dead)return
+  let online=wires.some(w=>w.online)
+  if(online&&!started){started=true;ready();return}
+  if(online&&!isHost&&paused&&ticket&&link&&!link.resuming){dial();return}
+  if(started&&!online&&(isHost||ticket)){if(link)link.resuming=false;if(isHost)for(let l of peers.values())l.close(false);freeze('Sin acceso a los servidores MQTT. Reintentando…')}
+  if(started&&online&&isHost&&paused&&!missing().length)regroup()
+ }
+ const api={get disconnected(){return !wires.some(w=>w.online)},get destroyed(){return dead},
+  probe(){if(guest?.open&&guest.session)post('host',{probe:guest.session})},connect(){guest=channel('host','');guest.begin();return guest},
+  reconnect(){},destroy(){dead=true;guest?.close(false);for(let l of peers.values())l.close(false);for(let w of wires)w.close()}}
+ wires=brokers.map(url=>mqttWire(url,inbox,deliver,changed))
+ return api
+}
+async function connect(j,back){
+ if(peer)return
+ if(!globalThis.crypto?.subtle||!globalThis.WebSocket)return fail('Abre el juego por HTTPS en un navegador compatible')
+ host=!j;room=back||(j?readCode($('code').value):randomHex())
+ if(!/^[a-f0-9]{32}$/.test(room))return $('statusText').textContent='Pega la invitación completa o el código de 32 caracteres de la versión 3.8.'
+ modal('<h2>Conectando a la sala…</h2><p>Probando dos servidores MQTT. Tiempo máximo de espera de 20 segundos.</p>'+exitBtn)
+ peer={disconnected:true}
+ timeout=setTimeout(()=>fail(peer?.disconnected?'No hay conexión MQTT. Prueba otra red o vuelve a intentarlo.':'La sala no responde. Comprueba el enlace, la hora del móvil y que el anfitrión siga conectado.'),20000)
+ try{
+ peer=await mqttRoom(room,host,()=>{
+  heartbeat=setInterval(checkConnections,4000)
+  if(j){dial();return}
+  clearTimeout(timeout)
+  if(back){regroup();return}
+  people[0]=profile();if(club)saveAlbum();lobby()
+ })
+ }catch(e){fail('No se pudo iniciar el cifrado de la sala')}
+}
+
 const exitBtn='<button class=dark onclick="quitRoom()">Salir</button>'
 function all(m){for(let l of Object.values(links))if(l.open)l.send(m);receive(m)}
 function lobby(note=''){stage='room';finalPacket=null;saveTurn();all({type:'room',epoch,album:club,venue,weather,people,mode,note})}
 function roomView(note){
 let ids=Object.keys(people),n=ids.length
 phase='lobby';stage='room';$('menu').hidden=$('h').hidden=$('f').hidden=true;$('msg').textContent=''
-modal('<small>SALA PRIVADA · '+n+'/16</small><h2 style="font-size:38px;letter-spacing:5px">'+room+'</h2><button class=dark onclick="invite()">Compartir invitación</button><p id=url>'+esc(note)+'</p>'+(club?'<button class="dark club" onclick="lobbyHall()">'+esc(club.name)+' · '+club.rev+' partidos · Ver historial</button>'+(albumSaved?'':'<p>Sin almacenamiento local</p>'):'')+'<div class=list>'+ids.map((id,j)=>'<div>'+face(people[id])+'<span>'+esc(people[id].name)+' · '+points(id)+' Elo'+(id==me?' • tú':'')+'</span>'+(mode==='Equipos'?(j%2?'B':'A'):'')+'</div>').join('')+'</div>'+(host?choices():'<p>'+venues[venue]+' · '+climates[weather]+'</p>')+(host?'<select onchange="mode=this.value;lobby()">'+['Duelo','Copa','Liga','Equipos'].map(x=>'<option '+(x===mode?'selected':'')+'>'+x+'</option>').join('')+'</select><button '+(n<2||mode==='Duelo'&&n!==2||mode==='Equipos'&&(n<4||n%2)?'disabled':'')+' onclick="begin()">Empezar</button><p>Duelo para dos · Equipos pares desde cuatro · Copa y liga desde dos</p>':'<p>'+esc(mode)+' · Esperando al anfitrión</p>')+exitBtn)}
+modal('<small>SALA PRIVADA · '+n+'/16</small><p style="font:600 16px monospace;user-select:all;overflow-wrap:anywhere">'+room.match(/.{4}/g).join('-')+'</p><small>MQTT · Cifrada · Comparte solo con invitados</small><button class=dark onclick="invite()">Compartir invitación</button><p id=url>'+esc(note)+'</p>'+(club?'<button class="dark club" onclick="lobbyHall()">'+esc(club.name)+' · '+club.rev+' partidos · Ver historial</button>'+(albumSaved?'':'<p>Sin almacenamiento local</p>'):'')+'<div class=list>'+ids.map((id,j)=>'<div>'+face(people[id])+'<span>'+esc(people[id].name)+' · '+points(id)+' Elo'+(id==me?' • tú':'')+'</span>'+(mode==='Equipos'?(j%2?'B':'A'):'')+'</div>').join('')+'</div>'+(host?choices():'<p>'+venues[venue]+' · '+climates[weather]+'</p>')+(host?'<select onchange="mode=this.value;lobby()">'+['Duelo','Copa','Liga','Equipos'].map(x=>'<option '+(x===mode?'selected':'')+'>'+x+'</option>').join('')+'</select><button '+(n<2||mode==='Duelo'&&n!==2||mode==='Equipos'&&(n<4||n%2)?'disabled':'')+' onclick="begin()">Empezar</button><p>Duelo para dos · Equipos pares desde cuatro · Copa y liga desde dos</p>':'<p>'+esc(mode)+' · Esperando al anfitrión</p>')+exitBtn)}
 function begin(){
 roster=Object.keys(people).map(Number);results=[];queue=[];wins=[];teams=[roster.filter((_,j)=>!(j%2)),roster.filter((_,j)=>j%2)]
 if(mode==='Liga'){roster.forEach((a,j)=>roster.slice(j+1).forEach(b=>queue.push([a,b])))}
@@ -670,10 +798,10 @@ if(m.type==='result'&&id===a[1-i%2]&&pending&&!pending.done){pending.done=true;c
 if(m.type==='ready'&&pending&&pending.done){ack.add(id);if(ack.size===Object.keys(people).length){ack.clear();pending=null;if(ended())summary();else all({type:'next',match,i})}}}
 function send(type,data={}){if(solo||paused||!host&&!link)return;let m=Object.assign({type,i,match,epoch},data);if(host)route(0,m);else link.send(m)}
 function ended(){return i<10?goals.some((g,j)=>g>goals[1-j]+5-historyShots[1-j].length):i%2===1&&goals[0]!==goals[1]}
-async function invite(){let url=location.href.split(/[?#]/)[0]+'?sala='+room;try{if(navigator.share)return await navigator.share({text:'¡Tanda de penaltis! Sala '+room,url});await navigator.clipboard.writeText(url);$('url').textContent='Enlace copiado'}catch(err){$('url').textContent=url}}
+async function invite(){let url=location.href.split(/[?#]/)[0]+'#sala='+room;try{if(navigator.share)return await navigator.share({text:'¡Tanda de penaltis! Abre el enlace y pulsa Unirme.',url});await navigator.clipboard.writeText(url);$('url').textContent='Enlace copiado'}catch(err){$('url').textContent=url}}
 function reset(){shotsThisGame=[];match++;goals=[0,0];historyShots=[[],[]];i=0;$('menu').hidden=$('panel').hidden=true;$('h').hidden=$('f').hidden=false;turn()}
 function board(){
-$('score').textContent=goals.join(' : ');$('round').textContent=(season?'LIGA J'+(season.day+1)+'/'+(season.n-1):cup?cupStage(cup.entrants.length).toUpperCase():solo?'PRÁCTICA':'SALA '+room)+' · '+(i>=10?'MUERTE SÚBITA':'TANDA '+(1+Math.floor(i/2))+'/5')
+$('score').textContent=goals.join(' : ');$('round').textContent=(season?'LIGA J'+(season.day+1)+'/'+(season.n-1):cup?cupStage(cup.entrants.length).toUpperCase():solo?'PRÁCTICA':'SALA '+room.slice(0,5))+' · '+(i>=10?'MUERTE SÚBITA':'TANDA '+(1+Math.floor(i/2))+'/5')
 for(let k=0;k<2;k++){$('n'+k).innerHTML=face(people[activePair()[k]],phase==='pause'?((k===i%2)===!!historyShots[i%2].slice(-1)[0]?0:2):'')+esc(names[k]);$('d'+k).textContent=historyShots[k].slice(-5).map(x=>x?'🟢':'🔴').join('')+'○'.repeat(Math.max(0,5-historyShots[k].length))}}
 function turn(){stopReplay();showConditions();outcome='';grip=0;canDive=false;ready=other=feint=false;shot=dive=null;path=[];side=activePair().indexOf(me);names=activePair().map((id,k)=>(mode==='Equipos'&&!solo?(k?'B · ':'A · '):'')+people[id].name);phase=side<0?'watch':i%2===side?'aim':'defend';board();ui()
 if(solo&&phase==='defend')setTimeout(()=>{if(phase==='defend')play(cpuShot(),null,false)},1600)}
@@ -1842,7 +1970,7 @@ async function installMenu(){
  let help=location.protocol!=='https:'?'Abre el enlace de GitHub Pages en tu navegador para añadir el icono.':apple?'En Safari, pulsa Compartir, elige «Añadir a pantalla de inicio» y confirma con «Añadir».':'Abre el menú del navegador y elige «Añadir a pantalla de inicio» o «Instalar aplicación». Si ya tienes el icono, ábrelo desde tu dispositivo.'
  modal('<img id=installHelp src="icon-192.png" width="82" height="82" style="border-radius:20px"><h2>Añadir el icono</h2><p>'+help+'</p><button class=dark onclick="closeHall()">Volver</button>')
 }
-if(savedRoom())$('statusText').innerHTML='<button onclick="recover()">Recuperar sala '+esc(String(savedRoom().room))+'</button>'
+if(savedRoom())$('statusText').innerHTML='<button onclick="recover()">Recuperar sala '+esc(String(savedRoom().room).slice(0,5))+'</button>'
 atlas.onload=previewKits;onresize=resize;resize();frame()
 </script></html>
 
