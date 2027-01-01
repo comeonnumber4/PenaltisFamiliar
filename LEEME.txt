@@ -1,7 +1,7 @@
-PENALTIS EN FAMILIA 3.9
+PENALTIS EN FAMILIA 4.0
 Descomprime el ZIP y sube los 15 archivos juntos a la carpeta publicada de GitHub Pages. Abre la web con HTTPS y pulsa Instalar. En iPhone, abre Safari y elige Compartir y Añadir a pantalla de inicio. Tras completar la primera carga y el almacenamiento en caché, puedes practicar y jugar la Copa individual sin conexión. Las salas necesitan Internet. El botón Instalar solo sirve para añadir el icono desde el navegador.
 
-Toca el retrato para cambiar el personaje y la camiseta. Escribe tu nombre. Una persona crea la sala y comparte el enlace o el código completo de 32 caracteres. Los demás pulsan Unirme. El anfitrión elige modalidad y comienza cuando estéis todos.
+Toca el retrato para cambiar el personaje y la camiseta. Escribe tu nombre. Una persona crea la sala y comparte el número de seis cifras o el enlace privado. Los demás pulsan Unirme. El anfitrión elige modalidad y comienza cuando estéis todos.
 
 DUELO • Dos participantes.
 COPA • De 2 a 16. Sorteo inicial con pases directos si hacen falta. Quienes pierden pueden seguir viendo los partidos.
@@ -65,8 +65,8 @@ Versión 3.6. Celebraciones por avatar, expresiones tras el tiro, luces de la gr
 
 Versión 3.7. Guantes articulados, recuperación del portero, ondas en la red y encuadre más cercano en cámara lenta.
 
-SALAS 3.9
-Sube los 15 archivos descomprimidos juntos a GitHub Pages. Cierra las pestañas anteriores y abre de nuevo hasta ver 3.9 en todos los dispositivos. Crea una sala nueva y comparte su enlace completo, incluido #sala=. Cada invitado abre el enlace, escribe su nombre y pulsa Unirme. También se puede pegar el enlace o el código en Unirme con clave o enlace. Ya no sirven los enlaces de PeerJS.
-La invitación contiene la clave compartida. Quien tenga el enlace puede entrar, leer y enviar mensajes de la sala. Evita publicar el enlace o incluir datos privados. No hay cuentas ni comprobación de identidad. Las partidas y clasificaciones se cifran con AES-GCM antes de salir del navegador. Los servidores públicos de prueba EMQX y Mosquitto ven metadatos de conexión y tráfico. No garantizan disponibilidad. Se usa WSS por los puertos 8084 y 8081 respectivamente. Si se bloquean ambos, prueba otra red. Activa fecha y hora automáticas. Si se interrumpe una partida, deja la pestaña abierta o usa la recuperación de la misma pestaña. Salir elimina la reserva local.
 
-Pulsa Copiar clave en la sala. El invitado puede pegarla o usar el teclado de 0 a 9 y A a F. Escribe los ocho grupos seguidos, sin guiones. Los cinco caracteres del marcador solo identifican la sala.
+SALAS 4.0
+Descomprime el ZIP en GitHub Pages y actualiza los 15 archivos. Abre por HTTPS. Confirma la versión 4.0 en cada móvil.
+Para entrar por número, comparte las seis cifras. El código localiza la sala y es público para el servicio MQTT. No sirve de contraseña. El anfitrión debe cotejar la referencia con el invitado en persona o por otro canal y aceptar solo si coincide. El nombre no prueba la identidad. Rechaza a desconocidos. Las solicitudes duran 90 segundos. El número se renueva manualmente y caduca a los 10 minutos o al iniciar la partida.
+El enlace privado contiene la clave completa y permite entrar sin aprobación. Compártelo solo con personas de confianza. Renovar el número no revoca enlaces ni accesos concedidos. Para cambiar la clave privada crea otra sala. Las salas usan dos servidores públicos de prueba por WebSocket seguro. No garantizan disponibilidad. Los participantes comparten la clave de la partida. Mantén las pestañas abiertas y los relojes en hora.

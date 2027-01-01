@@ -24,13 +24,23 @@ i{display:inline-block;width:41px;aspect-ratio:1;border-radius:50%;border:3px so
 #panel .row39 button{width:32%!important;flex:0 0 32%!important}
 #panel #keys39 button{height:41px}
 #panel .join39{padding:8px 0;width:94%;max-width:350px;margin:auto}
+
+#panel #blocks39,.big40{display:block!important;text-align:center;user-select:all;-webkit-user-select:all;color:#caff45;font:bold 32px monospace;letter-spacing:2px;margin:9px auto}
+#panel #keys39 button{width:32%!important;flex:0 0 32%!important}
+#panel #keys39 button:last-child{margin-left:auto!important;margin-right:auto!important}
+#panel #keys39{justify-content:space-between}
+#short40{padding:10px 12px;border:1px solid #396183;background:#0a1c30;border-radius:20px;margin:7px auto}
+#short40 .big40{font-size:38px}
+#panel .buttons40{display:flex;gap:6px}
+#panel .buttons40 button{flex:1;min-width:0;font-size:14px;padding:10px 3px}
+.ask40{padding:7px 4px;border-top:1px solid #395775;color:#fff;overflow-wrap:anywhere}
 </style>
 <main onpointerdown="soundOn()"><canvas id=c></canvas>
 <header hidden id=h><small id=round></small><div><span id=n0></span><strong id=score></strong><span id=n1></span></div><div><span id=d0></span><span id=d1></span></div></header>
 <button id=voice class=dark style="position:absolute;z-index:5;left:5px;top:0;width:auto;font-size:12px;padding:8px" aria-pressed=false aria-label="Activar comentarista" onclick="toggleVoice()">Voz</button><button id=audio aria-label="Silenciar estadio" aria-pressed=false onclick="silence()" style="position:absolute;z-index:5;right:5px;top:0;width:38px;padding:7px;background:#102541">🔊</button><output id=conditions hidden></output><aside id=msg></aside><output id=cheer></output><footer hidden id=f><h2 id=tip></h2><button class=dark onclick="quitRoom()">Salir</button> <button id=fake onclick="feint=!feint;ui()">Finta</button> <button class=dark id=tune onclick="settings()">Ajustes</button><button id=slowBtn hidden onclick="slowMo()">Cámara lenta</button><span id=reactions hidden><button onclick="send('cheer',{icon:'👏'})">👏</button><button onclick="send('cheer',{icon:'🔥'})">🔥</button><button onclick="send('cheer',{icon:'😮'})">😮</button></span></footer>
-<section id=menu><article><small>FÚTBOL FAMILIAR • 3.9</small><h1>90<em>+12</em></h1><h2>Penaltis en familia</h2><p>Cinco tiros por persona y muerte súbita</p>
+<section id=menu><article><small>FÚTBOL FAMILIAR • 4.0</small><h1>90<em>+12</em></h1><h2>Penaltis en familia</h2><p>Cinco tiros por persona y muerte súbita</p>
 <div><button id=avatar onclick="pick()" aria-label="Cambiar personaje"></button><input id=nick placeholder="Tu nombre" maxlength=14 autocomplete=off></div>
-<button onclick="chooseFamily()">Crear sala privada</button><input type="hidden" id="code"><button id="join39" class="dark" onclick="joinScreen()">Unirme con clave o enlace</button>
+<button onclick="chooseFamily()">Crear sala privada</button><input type="hidden" id="code"><button id="join39" class="dark" onclick="joinScreen()">Unirme con código o enlace</button>
 <div id=practiceField style="display:block"></div><div class="single"><button class=dark onclick="train()">Practicar</button><button onclick="cupSetup()">🏆 Copa</button><button class=dark onclick="leagueSetup()">Liga</button></div><div class=tools><button id=getApp class=dark onclick="installMenu()">Instalar</button><button class="dark medals" onclick="openHall()">🏆 Palmarés</button></div><p id=statusText>2–16 jugadores · Toca tu personaje para cambiarlo</p>
 </article></section><section id=panel hidden><article id=box></article></section></main>
 <script>
@@ -40,7 +50,7 @@ const cfg={curve_gain:1.35,k_m:.006,reaction_delay_base:.14,reach_horizontal_max
 $('code').value=new URLSearchParams((location.hash||'').slice(1)).get('sala')||''
 if($('code').value)$('join39').textContent='Revisar invitación y unirme'
 function modal(s){$('box').innerHTML=s;$('panel').hidden=false}
-function fail(s){clearInterval(heartbeat);clearTimeout(redial);peer&&peer.destroy&&peer.destroy();phase='error';clearTimeout(timeout);modal('<h2>'+s+'</h2><p>Comprueba la conexión y vuelve a crear o abrir la sala.</p><button onclick="location.reload()">Volver</button>')}
+function fail(s){closeDoor();clearInterval(heartbeat);clearTimeout(redial);peer&&peer.destroy&&peer.destroy();phase='error';clearTimeout(timeout);modal('<h2>'+s+'</h2><p>Comprueba la conexión y vuelve a crear o abrir la sala.</p><button onclick="location.reload()">Volver</button>')}
 function nickname(){return $('nick').value.trim()||'Jugador '+(side+1)}
 let me=0,host=false,people={},links={},serial=0,mode='Copa',pair=[],queue=[],wins=[],results=[],teams=[],roster=[],ack=new Set(),pending=null,stage='room',av=0,color=0
 const colors=['#27ccfa','#ff5366','#caff45','#c085ff','#ffae36','#f5f7ff']
@@ -526,14 +536,14 @@ function remember(){
  if(!room||solo||(!host&&!ticket))return
  try{sessionStorage.setItem(recoveryKey,JSON.stringify({time:Date.now(),room,host,ticket,recorded,state:host?{checkpoint,seats,serial,queue,wins,results,roster,club,epoch}:null}))}catch(e){}
 }
-function quitRoom(){peer&&peer.destroy&&peer.destroy();if(season){location.reload();return}try{sessionStorage.removeItem(recoveryKey)}catch(e){}location.href=location.pathname}
+function quitRoom(){closeDoor();peer&&peer.destroy&&peer.destroy();if(season){location.reload();return}try{sessionStorage.removeItem(recoveryKey)}catch(e){}location.href=location.pathname}
 function snap(){
  return {people,mode,venue,weather,pair,teams,match,i,goals:goals&&goals.slice(),historyShots:historyShots&&historyShots.map(a=>a.slice()),shots:shotsThisGame.slice(),stage,finalPacket}
 }
 function saveTurn(){if(host&&!solo){checkpoint=snap();remember()}}
-function freeze(note){
+function freeze(note){closeDoor();
  paused=true;stopReplay();phase='offline';path=[];clearTimeout(timeout)
- modal('<small>SALA '+room.slice(0,5)+'</small><h2>Partida en pausa</h2><p>'+esc(note)+'</p><p>Conservamos el turno. Mantén esta pestaña abierta.</p>'+(host?'<button class=dark onclick="dropAbsent()">Terminar la competición y volver a la sala</button>':'<button onclick="dial()">Reintentar ahora</button>')+exitBtn)
+ modal('<small>SALA '+'PRIVADA'+'</small><h2>Partida en pausa</h2><p>'+esc(note)+'</p><p>Conservamos el turno. Mantén esta pestaña abierta.</p>'+(host?'<button class=dark onclick="dropAbsent()">Terminar la competición y volver a la sala</button>':'<button onclick="dial()">Reintentar ahora</button>')+exitBtn)
 }
 function missing(){return Object.keys(people).filter(k=>+k!==0&&(!links[k]||!links[k].open))}
 function dropAbsent(){
@@ -630,11 +640,11 @@ function readCode(value){
  return text .replace(/[\s\u200b\u2010-\u2015-]/g,'').toLowerCase()
 }
 function joinScreen(){
- modal(`<section class="join39"><small>SALA PRIVADA · 3.9</small><h2>Unirme a una sala</h2>
- <label for="entry39">Pega el enlace o escribe la clave</label>
- <input id="entry39" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Enlace o clave" oninput="refresh39()" onkeydown="if(event.key==='Enter')enter39()">
+ modal(`<section class="join39"><small>SALA PRIVADA · 4.0</small><h2>Unirme a una sala</h2>
+ <label for="entry39">Escribe las seis cifras o pega la invitación</label>
+ <input id="entry39" type="text" inputmode="numeric" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Código o enlace" oninput="refresh39()" onkeydown="if(event.key==='Enter')enter39()">
  <div id="blocks39"></div><p id="count39" aria-live="polite"></p>
- <div id="keys39">${Array.from('1234567890ABCDEF',c=>'<button class="dark" onclick="key39(this.textContent)">'+c+'</button>').join('')}</div>
+ <div id="keys39">${Array.from('1234567890',c=>'<button class="dark" onclick="key39(this.textContent)">'+c+'</button>').join('')}</div>
  <div class="row39"><button class="dark" onclick="paste39()">Pegar</button><button class="dark" onclick="key39('back')">⌫ Borrar</button><button class="dark" onclick="key39('reset')">Limpiar</button></div>
  <button id="submit39" onclick="enter39()">Unirme</button>
  <button class="dark" onclick="$('panel').hidden=true">Volver</button></section>`)
@@ -642,18 +652,15 @@ function joinScreen(){
  refresh39()
 }
 function refresh39(){
- let c=readCode($('entry39').value),invalid=/[^a-f0-9]/.test(c),valid=!invalid&&c.length===32
+ let c=readCode($('entry39').value),long=/^[a-f0-9]{32}$/.test(c),valid=/^[0-9]{6}$/.test(c)||long
  $('code').value=c
- $('blocks39').innerHTML=Array.from({length:8},(_,k)=>{
- let v=c.slice(k*4,k*4+4).toUpperCase()
- return '<b class="'+(v.length===4?'filled':Math.floor(c.length/4)===k?'current':'')+'">'+esc((v+'····').slice(0,4))+'</b>'
- }).join('')
- $('count39').textContent=invalid?'Solo se admiten números y letras de A a F.':c.length>32?'Sobran '+(c.length-32)+' caracteres.':valid?'Clave completa · 32 de 32':c.length+' de 32 · Faltan '+(32-c.length)
+ $('blocks39').textContent=long?'Enlace privado':pretty40((c.replace(/[^0-9]/g,'')+'······').slice(0,6))
+ $('count39').textContent=long?'Invitación lista':valid?'Código completo':/[^0-9]/.test(c)||c.length>6?'Revisa el código o pega el enlace completo':c.length+' de 6 cifras'
  $('submit39').disabled=!valid
 }
 function key39(k){
  let field=$('entry39'),v=readCode(field.value)
- field.value=k==='reset'?'':k==='back'?v.slice(0,-1):v.length<32?v+k:v
+ field.value=k==='reset'?'':k==='back'?v.slice(0,-1):v.length<6?v+k:v
  refresh39()
 }
 async function paste39(){
@@ -661,10 +668,174 @@ async function paste39(){
  try{let value=await navigator.clipboard.readText();if(!value)throw Error();if(field!==$('entry39'))return;field.value=value;refresh39()}
  catch(err){field.focus();field.select();$('count39').textContent='Mantén pulsado el campo de arriba y elige Pegar.'}
 }
-function enter39(){refresh39();if(!$('submit39').disabled)connect(1)}
+function enter39(){
+ refresh39();if($('submit39').disabled)return
+ let val=$('code').value
+ if(val.length===6)startDoor(false,val);else connect(1)
+}
 async function copy39(){
- try{await navigator.clipboard.writeText(room.match(/.{4}/g).join('-'));$('url').textContent='Clave copiada'}
- catch(err){$('url').textContent='Mantén pulsada la clave para copiarla.'}
+ if(!door||!door.ready)return
+ try{await navigator.clipboard.writeText(door.pin);$('url').textContent='Número copiado'}
+ catch(err){$('url').textContent='Mantén pulsado el número para copiarlo.'}
+}
+let door=null
+function closeDoor(){
+ if(door){door.stop();door=null}
+}
+function number40(){
+ let n
+ do{n=crypto.getRandomValues(new Uint32Array(1))[0]}while(n>=4294000000)
+ return String(n%1000000).padStart(6,'0')
+}
+function pretty40(pin){return pin.slice(0,3)+' '+pin.slice(3)}
+function shortPanel(){
+ if(!host)return ''
+ return '<div id="short40" aria-live="polite"></div>'
+}
+function renew40(){
+ if(!host||phase!=='lobby'||paused)return
+ closeDoor();startDoor(true,number40())
+}
+function show40(){
+ if(!host||phase!=='lobby'||paused||!$('short40'))return
+ if(!door){$('short40').innerHTML='<p>Código caducado</p><button onclick="renew40()">Nuevo código</button>';return}
+ let d=door
+ let pending=Array.from(d.guests.values()).filter(g=>g.name&&!g.answer)
+ let html='<div class="big40">'+(d.ready?pretty40(d.pin):'··· ···')+'</div>'
+ if(!d.ready)html+='<p>'+(Date.now()-d.start>11000?'Código sin conexión. Puedes compartir el enlace privado.':'Preparando código…')+'</p>'
+ else html+='<small>Caduca en '+Math.max(1,Math.ceil((d.end-Date.now())/60000))+' min · Acceso con tu permiso</small><div class="buttons40"><button onclick="copy39()">Copiar número</button><button class="dark" onclick="renew40()">Renovar</button></div>'
+ if(pending.length)html+='<p>Compara la referencia con el invitado antes de aceptar.</p>'
+ for(let g of pending)html+='<div class="ask40"><strong>'+esc(g.name)+'</strong> · '+g.check+'<div class="buttons40"><button onclick="door.decide(&quot;'+g.id+'&quot;,true)">Aceptar</button><button class="dark" onclick="door.decide(&quot;'+g.id+'&quot;,false)">Rechazar</button></div></div>'
+ if(d.warn)html+='<p>'+esc(d.warn)+'</p>'
+ if(d.last!==html||!$('short40').innerHTML){$('short40').innerHTML=html;d.last=html}
+}
+function cancel40(){closeDoor();joinScreen()}
+function startDoor(owner,pin){
+ closeDoor()
+ if(typeof crypto==="undefined"||!crypto.subtle||typeof WebSocket==='undefined')return fail('Abre el juego por HTTPS')
+ const enc=new TextEncoder(),dec=new TextDecoder(),sub=crypto.subtle
+ const topic='pf40/access/'+pin,id=randomHex(),guests=new Map()
+ const start=Date.now(),end=start+(owner?600000:90000)
+ let wires=[],timer,readyAt=0,rx=Promise.resolve(),active=true,remote=null,local=null,next=0,attempts=[],approved=false
+ const d=door={pin,id,guests,start,end,ready:false,warn:'',stop,decide}
+ function stop(){active=false;clearInterval(timer);for(let w of wires)w.close()}
+ function finish(message){
+  if(!active)return
+  closeDoor()
+  if(owner){show40();return}
+  modal('<h2>'+message+'</h2><button onclick="joinScreen()">Volver a intentarlo</button><button class="dark" onclick="$(\'panel\').hidden=true">Menú</button>')
+ }
+ function send(type,to,content){
+  if(!active)return
+  let data=enc.encode(JSON.stringify({type,to,from:id,content}))
+  for(let w of wires)w.send(topic,data)
+ }
+ async function keys(){
+  let pair=await sub.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveKey'])
+  return {key:pair.privateKey,pub:await sub.exportKey('jwk',pair.publicKey)}
+ }
+ async function agree(mine,other,guest,leader){
+  const pk=await sub.importKey('jwk',other,{name:'ECDH',namedCurve:'P-256'},false,[])
+  const key=await sub.deriveKey({name:'ECDH',public:pk},mine.key,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+  const pair=owner?[other,mine.pub]:[mine.pub,other]
+  const tag=[topic,guest,leader,...pair.map(p=>p.x+'.'+p.y)].join('/')
+  const fp=new Uint8Array(await sub.digest('SHA-256',enc.encode(tag)))
+  return {key,tag,check:Array.from(fp.slice(0,4),n=>n.toString(16).padStart(2,'0')).join('').toUpperCase().replace(/^(.{4})/,'$1 ')}
+ }
+ async function seal(g,kind,value){
+  let iv=crypto.getRandomValues(new Uint8Array(12))
+  let bytes=await sub.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(g.tag+'/'+kind)},g.key,enc.encode(JSON.stringify(value)))
+  return Array.from(iv).concat(Array.from(new Uint8Array(bytes)))
+ }
+ async function unseal(g,kind,v){
+  if(!Array.isArray(v)||v.length>512)throw Error()
+  return JSON.parse(dec.decode(await sub.decrypt({name:'AES-GCM',iv:new Uint8Array(v.slice(0,12)),additionalData:enc.encode(g.tag+'/'+kind)},g.key,new Uint8Array(v.slice(12)))))
+ }
+ async function decide(who,yes){
+  let g=guests.get(who)
+  if(!owner||!active||!g||!g.name||g.answer||g.busy||phase!=='lobby'||paused)return
+  g.busy=true
+  try{
+   g.answer=await seal(g,'answer',yes?{room}:{denied:true})
+   send('answer',who,g.answer);show40()
+  }catch(err){g.busy=false;d.warn='No se pudo responder. Inténtalo otra vez.';show40()}
+ }
+ async function handle(p){
+  if(!active||!p||p.from===id||!/^[a-f0-9]{32}$/.test(p.from)||p.to!==id&&p.to!=='*')return
+  const {type,content,from}=p
+  if(owner){
+   if(type==='probe'){if(d.ready||id<from)send('occupied',from,1);return}
+   if(type==='occupied'&&p.to===id){renew40();return}
+   if(!d.ready||phase!=='lobby'||paused)return
+   let g=guests.get(from)
+   if(type==='knock'){
+    if(!g){
+     attempts=attempts.filter(t=>Date.now()-t<60000)
+     if(attempts.length>=24||guests.size>=32){send('busy',from,1);return}
+     attempts.push(Date.now())
+     const mine=await keys()
+     g=Object.assign(await agree(mine,content,from,id),{id:from,pub:mine.pub,until:Date.now()+95000})
+     if(!active)return
+     guests.set(from,g)
+    }
+    send('hello',from,g.pub)
+   }else if(type==='request'&&g){
+    if(g.answer){send('answer',from,g.answer);return}
+    if(!g.name){
+     let info=await unseal(g,'request',content)
+     g.name=String(info.name||'Jugador').slice(0,14)
+     show40()
+    }
+   }
+  }else if(type==='busy'&&!remote)finish('Demasiadas solicitudes. Prueba en un minuto.')
+  else if(type==='hello'&&local){
+   if(remote){if(remote.id!==from)finish('Hay dos salas con ese número. Pide un código nuevo.');return}
+   remote=Object.assign(await agree(local,content,id,from),{id:from})
+   remote.request=await seal(remote,'request',{name:profile().name})
+   send('request',from,remote.request)
+   if(active)modal('<small>SALA '+pretty40(pin)+'</small><h2>Esperando permiso</h2><p>Compara esta referencia con el anfitrión. No tienes que escribirla.</p><div class="big40">'+remote.check+'</div><button class="dark" onclick="cancel40()">Cancelar</button>')
+  }else if(remote&&from===remote.id&&type==='answer'){
+   let info=await unseal(remote,'answer',content)
+   if(!active||approved)return
+   if(info.denied)return finish('El anfitrión rechazó la solicitud')
+   if(/^[a-f0-9]{32}$/.test(info.room)){approved=true;closeDoor();$('code').value=info.room;connect(1)}
+  }
+ }
+ function changed(){
+  if(!active)return
+  if(wires.some(w=>w.online)){
+   if(owner){send('probe','*',1);if(!readyAt)readyAt=Date.now()+800}
+   else if(local)send('knock','*',local.pub)
+  }else{readyAt=0;d.ready=false}
+  if(owner)show40()
+ }
+ function tick(){
+  if(!active)return
+  let now=Date.now()
+  if(now>=d.end)return finish('La solicitud ha caducado')
+  if(owner){
+   if(readyAt&&now>=readyAt)d.ready=true
+   for(let [k,g] of guests)if(g.until<now)guests.delete(k)
+   show40()
+  }else{
+   if(!remote&&now-start>20000)return finish(wires.some(w=>w.online)?'No se encontró la sala. Revisa el número.':'No se pudo conectar a MQTT')
+   if(now>=next&&local){
+    next=now+2300
+    if(!remote)send('knock','*',local.pub)
+    else if(remote.request)send('request',remote.id,remote.request)
+   }
+  }
+ }
+ if(!owner){
+  modal('<h2>Buscando la sala</h2><div class="big40">'+pretty40(pin)+'</div><button class="dark" onclick="cancel40()">Cancelar</button>')
+  keys().then(k=>{local=k;tick()}).catch(()=>finish('No se pudo iniciar el cifrado'))
+ }
+ wires=brokers.map(url=>mqttWire(url,topic,bytes=>{
+  if(bytes.length>2048)return
+  rx=rx.then(()=>handle(JSON.parse(dec.decode(bytes)))).catch(()=>{})
+ },changed))
+ timer=setInterval(tick,400)
+ if(owner)show40()
 }
 
 function mqttWire(url,topic,deliver,changed){
@@ -799,7 +970,7 @@ async function connect(j,back){
  if(peer)return
  if(!(typeof crypto!=='undefined'&&crypto.subtle)||typeof WebSocket==='undefined')return fail('Abre el juego por HTTPS en un navegador compatible')
  host=!j;room=back||(j?readCode($('code').value):randomHex())
- if(!/^[a-f0-9]{32}$/.test(room))return $('statusText').textContent='Pega la invitación completa o el código de 32 caracteres de la versión 3.9.'
+ if(!/^[a-f0-9]{32}$/.test(room))return $('statusText').textContent='Pega la invitación completa o el código de 32 caracteres de la versión 4.0.'
  modal('<h2>Conectando a la sala…</h2><p>Probando dos servidores MQTT. Tiempo máximo de espera de 20 segundos.</p>'+exitBtn)
  peer={disconnected:true}
  timeout=setTimeout(()=>fail((peer&&peer.disconnected)?'No hay conexión MQTT. Prueba otra red o vuelve a intentarlo.':'La sala no responde. Comprueba el enlace, la hora del móvil y que el anfitrión siga conectado.'),20000)
@@ -820,9 +991,9 @@ function lobby(note=''){stage='room';finalPacket=null;saveTurn();all({type:'room
 function roomView(note){
 let ids=Object.keys(people),n=ids.length
 phase='lobby';stage='room';$('menu').hidden=$('h').hidden=$('f').hidden=true;$('msg').textContent=''
-modal('<small>SALA PRIVADA · '+n+'/16</small><p style="font:600 16px monospace;user-select:all;overflow-wrap:anywhere">'+room.match(/.{4}/g).join('-')+'</p><small>MQTT · Cifrada · Comparte solo con invitados</small><button class=dark onclick="invite()">Compartir invitación</button><button class=dark onclick="copy39()">Copiar clave</button><p id=url>'+esc(note)+'</p>'+(club?'<button class="dark club" onclick="lobbyHall()">'+esc(club.name)+' · '+club.rev+' partidos · Ver historial</button>'+(albumSaved?'':'<p>Sin almacenamiento local</p>'):'')+'<div class=list>'+ids.map((id,j)=>'<div>'+face(people[id])+'<span>'+esc(people[id].name)+' · '+points(id)+' Elo'+(id==me?' • tú':'')+'</span>'+(mode==='Equipos'?(j%2?'B':'A'):'')+'</div>').join('')+'</div>'+(host?choices():'<p>'+venues[venue]+' · '+climates[weather]+'</p>')+(host?'<select onchange="mode=this.value;lobby()">'+['Duelo','Copa','Liga','Equipos'].map(x=>'<option '+(x===mode?'selected':'')+'>'+x+'</option>').join('')+'</select><button '+(n<2||mode==='Duelo'&&n!==2||mode==='Equipos'&&(n<4||n%2)?'disabled':'')+' onclick="begin()">Empezar</button><p>Duelo para dos · Equipos pares desde cuatro · Copa y liga desde dos</p>':'<p>'+esc(mode)+' · Esperando al anfitrión</p>')+exitBtn)}
+modal('<small>SALA PRIVADA · '+n+'/16</small>'+shortPanel()+'<button class=dark onclick="invite()">Compartir enlace privado</button><small>El enlace permite entrar sin pedir permiso.</small><p id=url>'+esc(note)+'</p>'+(club?'<button class="dark club" onclick="lobbyHall()">'+esc(club.name)+' · '+club.rev+' partidos · Ver historial</button>'+(albumSaved?'':'<p>Sin almacenamiento local</p>'):'')+'<div class=list>'+ids.map((id,j)=>'<div>'+face(people[id])+'<span>'+esc(people[id].name)+' · '+points(id)+' Elo'+(id==me?' • tú':'')+'</span>'+(mode==='Equipos'?(j%2?'B':'A'):'')+'</div>').join('')+'</div>'+(host?choices():'<p>'+venues[venue]+' · '+climates[weather]+'</p>')+(host?'<select onchange="mode=this.value;lobby()">'+['Duelo','Copa','Liga','Equipos'].map(x=>'<option '+(x===mode?'selected':'')+'>'+x+'</option>').join('')+'</select><button '+(n<2||mode==='Duelo'&&n!==2||mode==='Equipos'&&(n<4||n%2)?'disabled':'')+' onclick="begin()">Empezar</button><p>Duelo para dos · Equipos pares desde cuatro · Copa y liga desde dos</p>':'<p>'+esc(mode)+' · Esperando al anfitrión</p>')+exitBtn);if(host){if(!door)renew40();else show40()}}
 function begin(){
-roster=Object.keys(people).map(Number);results=[];queue=[];wins=[];teams=[roster.filter((_,j)=>!(j%2)),roster.filter((_,j)=>j%2)]
+closeDoor();roster=Object.keys(people).map(Number);results=[];queue=[];wins=[];teams=[roster.filter((_,j)=>!(j%2)),roster.filter((_,j)=>j%2)]
 if(mode==='Liga'){roster.forEach((a,j)=>roster.slice(j+1).forEach(b=>queue.push([a,b])))}
 else if(mode==='Copa'){let pool=roster.slice();for(let j=pool.length-1;j;j--){let k=Math.floor(rng()*(j+1));[pool[j],pool[k]]=[pool[k],pool[j]]}
 let count=pool.length-2**(Math.ceil(Math.log2(pool.length))-1);while(count--)queue.push(pool.splice(0,2));wins=pool}
@@ -865,7 +1036,7 @@ function ended(){return i<10?goals.some((g,j)=>g>goals[1-j]+5-historyShots[1-j].
 async function invite(){let url=location.href.split(/[?#]/)[0]+'#sala='+room;try{if(navigator.share)return await navigator.share({text:'¡Tanda de penaltis! Abre el enlace y pulsa Unirme.',url});await navigator.clipboard.writeText(url);$('url').textContent='Enlace copiado'}catch(err){$('url').textContent=url}}
 function reset(){shotsThisGame=[];match++;goals=[0,0];historyShots=[[],[]];i=0;$('menu').hidden=$('panel').hidden=true;$('h').hidden=$('f').hidden=false;turn()}
 function board(){
-$('score').textContent=goals.join(' : ');$('round').textContent=(season?'LIGA J'+(season.day+1)+'/'+(season.n-1):cup?cupStage(cup.entrants.length).toUpperCase():solo?'PRÁCTICA':'SALA '+room.slice(0,5))+' · '+(i>=10?'MUERTE SÚBITA':'TANDA '+(1+Math.floor(i/2))+'/5')
+$('score').textContent=goals.join(' : ');$('round').textContent=(season?'LIGA J'+(season.day+1)+'/'+(season.n-1):cup?cupStage(cup.entrants.length).toUpperCase():solo?'PRÁCTICA':'SALA PRIVADA')+' · '+(i>=10?'MUERTE SÚBITA':'TANDA '+(1+Math.floor(i/2))+'/5')
 for(let k=0;k<2;k++){$('n'+k).innerHTML=face(people[activePair()[k]],phase==='pause'?((k===i%2)===!!historyShots[i%2].slice(-1)[0]?0:2):'')+esc(names[k]);$('d'+k).textContent=historyShots[k].slice(-5).map(x=>x?'🟢':'🔴').join('')+'○'.repeat(Math.max(0,5-historyShots[k].length))}}
 function turn(){stopReplay();showConditions();outcome='';grip=0;canDive=false;ready=other=feint=false;shot=dive=null;path=[];side=activePair().indexOf(me);names=activePair().map((id,k)=>(mode==='Equipos'&&!solo?(k?'B · ':'A · '):'')+people[id].name);phase=side<0?'watch':i%2===side?'aim':'defend';board();ui()
 if(solo&&phase==='defend')setTimeout(()=>{if(phase==='defend')play(cpuShot(),null,false)},1600)}
@@ -2034,7 +2205,7 @@ async function installMenu(){
  let help=location.protocol!=='https:'?'Abre el enlace de GitHub Pages en tu navegador para añadir el icono.':apple?'En Safari, pulsa Compartir, elige «Añadir a pantalla de inicio» y confirma con «Añadir».':'Abre el menú del navegador y elige «Añadir a pantalla de inicio» o «Instalar aplicación». Si ya tienes el icono, ábrelo desde tu dispositivo.'
  modal('<img id=installHelp src="icon-192.png" width="82" height="82" style="border-radius:20px"><h2>Añadir el icono</h2><p>'+help+'</p><button class=dark onclick="closeHall()">Volver</button>')
 }
-if(savedRoom())$('statusText').innerHTML='<button onclick="recover()">Recuperar sala '+esc(String(savedRoom().room).slice(0,5))+'</button>'
+if(savedRoom())$('statusText').innerHTML='<button onclick="recover()">Recuperar sala </button>'
 atlas.onload=previewKits;onresize=resize;resize();frame()
 </script></html>
 
